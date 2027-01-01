@@ -1,0 +1,8 @@
+{
+  "products": "docker.io/mb0101/product-catalog-api@sha256:250e7c508e4cd487db8c9060d306960b3657a396e60bc8f863cacbbafbe260d3",
+  "users": "docker.io/mb0101/ecommerce-store-users-api@sha256:c5d1902b42ce7f92377433e2c08aa94440228b7f99acdfc7aa6ccd67b2e550d4",
+  "orders": "docker.io/mb0101/ecommerce-store-invoice-api@sha256:6e9244804a2645f8aecaff89f60cff03337a94b70ca877195e585c678f2d996a",
+  "payments": "docker.io/mb0101/ecommerce-store-payments-api@sha256:899444d20f3b97c327e7233a7f0c0dee5c4c1574958005546607d9ef2c13e7ca",
+  "bff": "docker.io/mb0101/ecommerce-store-bff-api@sha256:ccf624855827c6ca0d59ffbf4b19459ad0d5899bbe997ba90ecabfd5e528873a",
+  "web": "docker.io/mb0101/ecommerce-store-web@sha256:d94640a1a6d06defe39f161cdf376a85059f0b11c4523fcb0a3148f85e8dacb0"
+}
