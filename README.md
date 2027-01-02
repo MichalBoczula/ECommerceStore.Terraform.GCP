@@ -1,6 +1,6 @@
 # ECommerce Store on Google Cloud
 
-This first increment prepares Terraform and an optional Firestore trial. It creates no services by default. The private GCS state bucket must exist before a live plan. CI uses a mock Google provider with the backend disabled.
+This root supports optional [catalog and invoice storage](docs/storage.md) and a Firestore trial. It creates no services by default. The private GCS state bucket must exist before a live plan. CI uses a mock Google provider with the backend disabled.
 
 The target is six Cloud Run services with request billing, minimum zero instances and maximum one per service. The [store inventory](releases/store.json) selects the six Docker Hub digests from [portfolio-2026-11-26](https://github.com/MichalBoczula/ECommerceStore.Terraform/blob/HEAD/releases/portfolio.json). Verify public pulls before rollout. The inventory excludes agents, Pact and LiveDocs. The optional fulfillment job will reuse Payments with scheduling off by default.
 
@@ -39,7 +39,7 @@ Confirm project ID and region in terraform.tfvars. To trial the first database, 
 ## Rollout order
 
 1. Verify Users with Firestore, then add Orders and Payments databases and test their transactions.
-2. Select a low-cost SQL Server option for Products and validate migrations. Add public photo and private invoice buckets. Update Azure-specific photo references and the invoice storage implementation.
+2. Select a low-cost SQL Server option for Products and validate migrations. Enable the storage buckets and verify the photo URLs. Update Azure-specific photo references and the invoice storage implementation.
 3. Deploy Products and Users, then Orders, Payments, BFF and Web. Preserve the Web /backend proxy and restrict direct backend access. Validate checkout with seeded data.
 4. Configure Stripe sandbox, then test a manual fulfillment job and private PDF download before enabling any schedule.
 
