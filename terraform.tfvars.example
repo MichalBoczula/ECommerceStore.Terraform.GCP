@@ -2,3 +2,8 @@ project_id         = "replace-with-project-id"
 region             = "europe-west1"
 firestore_services = []
 storage_enabled    = false
+
+# Paid Cloud SQL. Supply TF_VAR_products_sql_admin_password outside this file.
+products_sql_enabled          = false
+products_sql_running          = true
+products_sql_password_version = 1

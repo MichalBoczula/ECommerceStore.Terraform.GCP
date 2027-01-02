@@ -39,8 +39,8 @@ Confirm project ID and region in terraform.tfvars. To trial the first database, 
 ## Rollout order
 
 1. Verify Users with Firestore, then add Orders and Payments databases and test their transactions.
-2. Select a low-cost SQL Server option for Products and validate migrations. Enable the storage buckets and verify the photo URLs. Update Azure-specific photo references and the invoice storage implementation.
+2. Provision [Cloud SQL Express](docs/sql.md) for Products and verify migrations during the Products rollout. Enable the storage buckets and verify the photo URLs. Update Azure-specific photo references and the invoice storage implementation.
 3. Deploy Products and Users, then Orders, Payments, BFF and Web. Preserve the Web /backend proxy and restrict direct backend access. Validate checkout with seeded data.
 4. Configure Stripe sandbox, then test a manual fulfillment job and private PDF download before enabling any schedule.
 
-No VM, managed SQL instance, scheduler, Cloud Run service or application credential is provisioned in this increment.
+SQL is off by default. This increment does not deploy Cloud Run, a scheduler or an application login.
